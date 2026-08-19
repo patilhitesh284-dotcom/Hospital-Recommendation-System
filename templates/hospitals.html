@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HRS - Hospital Results</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef5fa;
+            color: #222;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #1769aa;
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            color: white;
+            background: #0d4f80;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .home-btn:hover {
+            background: #083b60;
+        }
+
+
+        /* PAGE TITLE */
+
+        .page-title {
+            text-align: center;
+            padding: 35px 15px 20px;
+        }
+
+        .page-title h1 {
+            color: #1769aa;
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        .page-title p {
+            color: #666;
+            margin: 5px;
+        }
+
+
+        /* FILTER INFORMATION */
+
+        .filter-info {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto 25px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            color: #555;
+        }
+
+        .filter-info strong {
+            color: #1769aa;
+        }
+
+
+        /* RESULTS */
+
+        .results {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+
+        /* HOSPITAL CARD */
+
+        .hospital-card {
+            background: white;
+            margin-bottom: 22px;
+            padding: 24px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+            border-left: 5px solid #1769aa;
+        }
+
+        .hospital-name {
+            color: #1769aa;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hospital-info {
+            margin: 9px 0;
+            color: #555;
+            line-height: 1.5;
+        }
+
+
+        /* RATING */
+
+        .rating {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 7px 11px;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+
+        /* BUTTON AREA */
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+        }
+
+
+        /* CALL */
+
+        .call-btn {
+            background: #28a745;
+        }
+
+        .call-btn:hover {
+            background: #1e7e34;
+        }
+
+
+        /* WHATSAPP */
+        .whatsapp-btn {
+            background: #25D366;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1da851;
+        }
+
+        .map-btn {
+            background: #1769aa;
+        }
+
+        .map-btn:hover {
+            background: #0d4f80;
+        }
+
+        .back-home-container {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .back-home {
+            display: inline-block;
+            text-decoration: none;
+            background: #1769aa;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .back-home:hover {
+            background: #0d4f80;
+        }
+
+        .no-results {
+            background: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+        }
+
+        .no-results-icon {
+            font-size: 55px;
+        }
+
+        .no-results h2 {
+            color: #1769aa;
+        }
+
+        .try-again {
+            display: inline-block;
+            text-decoration: none;
+            background: #1769aa;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+
+            .header {
+                padding: 13px 4%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .home-btn {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+
+            .page-title {
+                padding-top: 25px;
+            }
+
+            .page-title h1 {
+                font-size: 25px;
+            }
+
+            .hospital-card {
+                padding: 18px;
+            }
+
+            .hospital-name {
+                font-size: 19px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons a {
+                width: 100%;
+            }
+
+            .filter-info {
+                font-size: 14px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            🏥 HRS
+        </div>
+
+        <a class="home-btn" href="{{ url_for('home') }}">
+            🏠 Back to Home
+        </a>
+
+    </div>
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <h1>🏥 Recommended Hospitals</h1>
+
+        <p>
+            Hospitals matching your selected requirements
+        </p>
+
+    </div>
+
+
+    <!-- FILTER INFORMATION -->
+
+    <div class="filter-info">
+
+        Showing hospitals for:
+
+        <strong>
+            {{ selected_city if selected_city else "All Cities" }}
+        </strong>
+
+        &nbsp; | &nbsp;
+
+        <strong>
+            {{ selected_need if selected_need else "All Medical Requirements" }}
+        </strong>
+
+    </div>
+
+
+    <!-- HOSPITAL RESULTS -->
+
+    <div class="results">
+
+        {% if hospitals %}
+
+            {% for hospital in hospitals %}
+
+                <div class="hospital-card">
+
+                    <div class="hospital-name">
+                        🏥 {{ hospital["hospital_name"] }}
+                    </div>
+
+                    <div class="hospital-info">
+                        📍 <strong>Area:</strong>
+                        {{ hospital["area"] }}
+                    </div>
+
+                    <div class="hospital-info">
+                        🏙️ <strong>City:</strong>
+                        {{ hospital["taluka"] }}
+                    </div>
+
+                    <div class="hospital-info">
+                        🩺 <strong>Specialization:</strong>
+                        {{ hospital["specialization"] }}
+                    </div>
+
+                    <div class="hospital-info">
+                        🏠 <strong>Address:</strong>
+                        {{ hospital["address"] }}
+                    </div>
+
+                    <div class="hospital-info">
+                        📞 <strong>Phone:</strong>
+                        {{ hospital["phone"] }}
+                    </div>
+
+
+                    {% if hospital["rating"] %}
+
+                        <div class="rating">
+                            ⭐ {{ hospital["rating"] }}
+                        </div>
+
+                    {% else %}
+
+                        <div class="rating">
+                            ⭐ Rating not available
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="buttons">
+
+                        <a
+                            class="call-btn"
+                            href="tel:{{ hospital['phone'] }}"
+                        >
+                            📞 Call Hospital
+                        </a>
+
+
+                        <a
+                            class="whatsapp-btn"
+                            href="https://wa.me/{{ hospital['phone'] }}"
+                            target="_blank"
+                        >
+                            💬 WhatsApp
+                        </a>
+
+
+                        <a
+                            class="map-btn"
+                            href="https://www.google.com/maps/search/?api=1&query={{ hospital['address'] | urlencode }}"
+                            target="_blank"
+                        >
+                            📍 Google Maps
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- BACK TO HOME -->
+
+            <div class="back-home-container">
+
+                <a
+                    class="back-home"
+                    href="{{ url_for('home') }}"
+                >
+                    🏠 Back to Home
+                </a>
+
+            </div>
+
+
+        {% else %}
+
+            <div class="no-results">
+
+                <div class="no-results-icon">
+                    🔍
+                </div>
+
+                <h2>No Hospitals Found</h2>
+
+                <p>
+                    No hospitals match your selected city and medical requirement.
+                </p>
+
+                <a
+                    class="try-again"
+                    href="{{ url_for('home') }}"
+                >
+                    🔙 Try Again
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Hospital Recommendation System | HRS
+
+    </footer>
+
+</body>
+
+</html>

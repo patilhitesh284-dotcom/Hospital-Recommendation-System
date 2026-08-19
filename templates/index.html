@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HRS - Hospital Recommendation System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef5fa;
+            color: #222;
+        }
+
+        /* HEADER */
+        .header {
+            background: #1769aa;
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .welcome {
+            font-size: 14px;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: white;
+            background: #d9534f;
+            padding: 8px 15px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .logout:hover {
+            background: #b52b27;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 45px 20px 30px;
+        }
+
+        .hero-icon {
+            font-size: 65px;
+        }
+
+        .hero h1 {
+            color: #1769aa;
+            margin: 10px 0;
+            font-size: 32px;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* SEARCH CARD */
+        .search-card {
+            width: 90%;
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .search-title {
+            color: #1769aa;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .label {
+            display: block;
+            text-align: left;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+
+        .search-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #1769aa;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background: #0d4f80;
+        }
+
+        /* FEATURES */
+        .features {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .features h2 {
+            color: #1769aa;
+            margin-bottom: 25px;
+        }
+
+        .feature-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            background: white;
+            width: 250px;
+            padding: 25px 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+        }
+
+        .feature-icon {
+            font-size: 38px;
+        }
+
+        .feature h3 {
+            margin: 12px 0 8px;
+            color: #1769aa;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 45px;
+            background: #123b5d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+
+            .header {
+                padding: 13px 4%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .user-area {
+                gap: 8px;
+            }
+
+            .welcome {
+                font-size: 12px;
+            }
+
+            .logout {
+                padding: 7px 10px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding-top: 30px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .search-card {
+                padding: 22px;
+            }
+
+            .feature {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            🏥 HRS
+        </div>
+
+        <div class="user-area">
+
+            <div class="welcome">
+                👋 Welcome, {{ session["user_name"] }}
+            </div>
+
+            <a class="logout" href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-icon">
+            🏥
+        </div>
+
+        <h1>
+            Hospital Recommendation System
+        </h1>
+
+        <p>
+            Find suitable hospitals according to your city and medical requirement.
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+
+    <div class="search-card">
+
+        <div class="search-title">
+            🔍 Find a Hospital
+        </div>
+
+        <form action="/hospitals" method="get">
+
+            <label class="label">
+                🏙️ Select City
+            </label>
+
+            <select name="city">
+                <option value="">Select your city</option>
+                <option value="Amalner">Amalner</option>
+                <option value="Dhule">Dhule</option>
+                <option value="Jalgaon">Jalgaon</option>
+                <option value="Kalyan">Kalyan</option>
+                <option value="Nashik">Nashik</option>
+                <option value="Thane">Thane</option>
+            </select>
+
+
+            <label class="label">
+                🩺 Medical Requirement
+            </label>
+
+            <select name="need">
+                <option value="">Select Medical Requirement</option>
+                <option value="General Treatment">General Treatment</option>
+                <option value="Heart / General">Heart / General</option>
+                <option value="Heart / Eye">Heart / Eye</option>
+                <option value="Women / Child Care">Women / Child Care</option>
+                <option value="Women's Health">Women's Health</option>
+                <option value="Orthopedic / Surgery">Orthopedic / Surgery</option>
+                <option value="Gastro / Surgery">Gastro / Surgery</option>
+            </select>
+
+
+            <button class="search-button" type="submit">
+                🔍 Find Hospitals
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <h2>
+            Why Use HRS?
+        </h2>
+
+        <div class="feature-container">
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🏙️
+                </div>
+
+                <h3>
+                    City Based
+                </h3>
+
+                <p>
+                    Find hospitals available in your selected city or area.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🩺
+                </div>
+
+                <h3>
+                    Medical Requirement
+                </h3>
+
+                <p>
+                    Get hospital recommendations based on your medical requirement.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📍
+                </div>
+
+                <h3>
+                    Easy Access
+                </h3>
+
+                <p>
+                    Quickly call hospitals or open their location on Google Maps.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Hospital Recommendation System | HRS
+    </footer>
+
+</body>
+</html>
